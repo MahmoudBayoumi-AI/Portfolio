@@ -453,7 +453,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function animateNumber(element) {
     const targetNumber = Number(element.dataset.target || 0);
-    const decimals = String(element.dataset.target || '').includes('.') ? 2 : 0;
     const duration = 1600;
     const startTime = performance.now();
 
@@ -461,14 +460,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const elapsed = now - startTime;
       const progress = Math.min(elapsed / duration, 1);
       const currentProgress = 1 - (1 - progress) * (1 - progress);
-      const value = targetNumber * currentProgress;
+      const value = Math.floor(targetNumber * currentProgress);
 
-      element.textContent = value.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      element.textContent = value.toLocaleString('en-US');
 
       if (progress < 1) {
         requestAnimationFrame(updateNumber);
       } else {
-        element.textContent = targetNumber.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+        element.textContent = targetNumber.toLocaleString('en-US');
       }
     }
 
